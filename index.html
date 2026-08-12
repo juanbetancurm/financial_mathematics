@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Mismo icono que la landing de LabOlavs: el SVG es copia exacta de su
+         favicon.svg y los PNG se generaron de ese mismo archivo, para los
+         contextos que no aceptan SVG. -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="description" content="Guía interactiva de matemáticas financieras: valor del dinero en el tiempo, interés simple y compuesto, descuentos, ecuaciones de valor y tasas equivalentes." />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f9fc" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050e1a" />
+    <title>Matemáticas Financieras · Guía interactiva</title>
+    <script>
+      // Se aplica antes del primer pintado para que no haya destello de tema claro.
+      // Misma clave de almacenamiento que la landing: el tema viaja entre los dos sitios.
+      (function () {
+        var theme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
