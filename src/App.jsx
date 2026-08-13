@@ -189,14 +189,9 @@ function Home() {
         <img className="hero-logo" src={logoPortada} alt="" width="720" height="442" />
         <p className="eyebrow">Guía interactiva</p>
         <h1>Matemáticas financieras, con las manos en los números</h1>
-        <p className="lead">
-          Cada concepto se explica en tres fases —una forma inicial de verlo, una versión un poco más técnica y el
-          enunciado teórico completo— y viene acompañado de calculadoras, diagramas de flujo de caja y ejercicios con
-          solución desplegable.
-        </p>
       </div>
 
-      <h2>Módulos disponibles</h2>
+      <h2>Índice de temas</h2>
       <div className="module-grid">
         {modulos.map((m) => (
           <Link key={m.id} to={`/m/${m.id}`} className="module-card">
@@ -207,7 +202,6 @@ function Home() {
         ))}
         {proximos.map((p) => (
           <div key={p.id} className="module-card disabled">
-            <span className="tag tag-soon">En preparación</span>
             <h3>{p.titulo}</h3>
             <p>{p.descripcion}</p>
           </div>
