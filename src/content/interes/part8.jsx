@@ -1,210 +1,166 @@
-import { Aclara, Aside, Callout, Como, Example, Exercise, Formula, Paso, Pasos, Phase, Phases, PorQue, Que, R, Section } from '../../components/ui';
+import { Callout, Exercise, Formula, Section, Table } from '../../components/ui';
 import CashFlowDiagram from '../../components/CashFlowDiagram';
 import ValueEquationCalc from '../../components/calc/ValueEquationCalc';
 
 export default function Part8() {
   return (
     <>
-      <Section n="8.1" title="El problema que se aborda">
+      <Section n="8.1" title="El problema y la buena noticia">
         <p>
-          El mismo de la Parte 4 —renegociar planes de pago garantizando el mismo efecto económico— pero con la regla de
-          capitalización realista. Es lo que hacen los bancos todos los días: juntar varias deudas en una, cambiar de fecha
-          las cuotas o sustituir varios pagos por uno solo.
+          Las ecuaciones de valor permiten renegociar un plan de pagos sin cambiar su efecto económico: unificar deudas,
+          mover cuotas o sustituir varios pagos por uno. La regla sigue siendo llevar todos los flujos a una fecha común
+          antes de igualarlos.
         </p>
-      </Section>
-
-      <Section n="8.2" title="Las tres formas de entenderlo">
-        <Phases>
-          <Phase level={1}>
-            <p>
-              Es el mismo juego de «pasar todas las canicas a la misma unidad antes de comparar», solo que ahora la
-              máquina que traslada el dinero en el tiempo es la bola de nieve: para llevar dinero hacia el futuro lo
-              multiplicas por (1+i) tantas veces como períodos avances, y para traerlo al presente lo divides las mismas
-              veces. Y hay una buena noticia: con esta máquina no importa a qué fecha lleves todo, porque el resultado
-              del reparto justo siempre es el mismo.
-            </p>
-          </Phase>
-
-          <Phase level={2}>
-            <p>
-              <strong>Pasos del método:</strong>
-            </p>
-            <ol>
-              <li>Dibujar el flujo de caja con las deudas originales y los pagos propuestos, cada uno en su fecha.</li>
-              <li>
-                Elegir la <strong>fecha focal</strong>. Novedad clave:{' '}
-                <strong>a interés compuesto la solución no depende de la fecha focal</strong>, por la propiedad
-                multiplicativa del factor (1+i)ⁿ. Así que se elige la más cómoda.
-              </li>
-              <li>
-                Trasladar todo a la fecha focal: hacia el futuro se multiplica por (1+i)^k; hacia el presente se divide
-                por (1+i)^k, donde k es la distancia en períodos.
-              </li>
-              <li>Plantear Σ deudas = Σ pagos en la fecha focal y despejar.</li>
-            </ol>
-          </Phase>
-
-          <Phase level={3}>
-            <p>
-              Con factor de traslado φ(t → t_f) = (1+i)^(t_f − t) —válido tanto si t_f es mayor como menor que t, usando
-              exponentes negativos—, la propiedad de grupo φ(a→b)·φ(b→c) = φ(a→c) garantiza que la ecuación
-            </p>
-            <Formula>{'Σ D_j · φ(t_j → t_f) = Σ X_k · φ(s_k → t_f)'}</Formula>
-            <p>
-              tiene el mismo conjunto solución para todo t_f: multiplicar ambos lados por (1+i)^(t_f′ − t_f) la
-              transforma en la ecuación con la otra fecha focal. Esta invariancia es la razón técnica por la que el
-              interés compuesto es el estándar teórico de las finanzas. El método se extiende también al cálculo de
-              fechas desconocidas y a la resolución numérica cuando la incógnita no se despeja en forma cerrada.
-            </p>
-          </Phase>
-        </Phases>
-      </Section>
-
-      <Section n="8.3" title="Calculadora">
-        <p>
-          Pon el modelo en «compuesto» y alterna la fecha focal: la diferencia entre ambas respuestas cae a cero. Vuelve
-          a «simple» y reaparece. Esa es, en una sola pantalla, la diferencia estructural entre los dos modelos.
-        </p>
-        <ValueEquationCalc inicial={{ modo: 'compuesto', deuda: 25000000, iPct: 1.2, t1: 3, t2: 9 }} />
-      </Section>
-
-      <Section n="8.4" title="Ejemplo resuelto">
-        <Example etiqueta="Ejemplo · abono y pago final" titulo="¿Cuánto queda por pagar al final?">
-          <Que>
-            <p>
-              Hoy se recibe un préstamo de <strong>$15.000.000</strong> al <strong>1,8 % mensual compuesto</strong>. Se
-              pacta pagarlo con $6.000.000 en el mes 5 y un pago final X en el mes 10. Hallar X.
-            </p>
-          </Que>
-          <PorQue>
-            <p>
-              El banco necesita asegurarse de que los dos pagos le devuelven exactamente su dinero más lo que debe ganar por
-              la espera. El cliente necesita saber, sin sorpresas, cuánto tendrá que pagar al final.
-            </p>
-          </PorQue>
-          <Como>
-            <Pasos>
-              <Paso titulo="Dibujar el flujo de caja">
-                <p>
-                  Desde el punto de vista del deudor
-                  <Aclara>quien recibe el préstamo y tiene que devolverlo</Aclara>: entra dinero hoy y salen dos pagos.
-                </p>
-                <CashFlowDiagram
-                  n={10}
-                  unidad="meses"
-                  pov="deudor (quien recibe el préstamo)"
-                  flows={[
-                    { t: 0, monto: 15000000 },
-                    { t: 5, monto: -6000000 },
-                    { t: 10, monto: -1, label: 'X', dir: 'down' },
-                  ]}
-                />
-              </Paso>
-
-              <Paso titulo="Elegir la fecha focal">
-                <p>
-                  Elegimos el <strong>mes 10</strong>. Como todo lo demás está antes, solo habrá que multiplicar: nos
-                  ahorramos las divisiones.
-                </p>
-              </Paso>
-
-              <Paso titulo="Llevar la deuda hasta el mes 10">
-                <Formula>{'15.000.000 × (1,018)^{10} = 15.000.000 × 1,195302'}</Formula>
-                <Formula>{'= $17.929.536'}</Formula>
-              </Paso>
-
-              <Paso titulo="Llevar el abono hasta el mes 10">
-                <p>El abono del mes 5 viaja 5 meses, no 10, porque solo hay 5 meses entre el mes 5 y el mes 10:</p>
-                <Formula>{'6.000.000 × (1,018)^5 = 6.000.000 × 1,093299'}</Formula>
-                <Formula>{'= $6.559.793'}</Formula>
-                <Aside>
-                  Al llegar al mes 10 la deuda ha «engordado» hasta 17,93 millones, y el abono —que estuvo 5 meses
-                  trabajando a favor de quien debe— cubre 6,56 millones de esa cifra.
-                </Aside>
-              </Paso>
-
-              <Paso titulo="Plantear la igualdad y despejar">
-                <Formula>{'17.929.536 = 6.559.793 + X'}</Formula>
-                <Formula highlight>{'X = $11.369.742'}</Formula>
-              </Paso>
-
-              <Paso titulo="Comprobar cambiando la fecha focal al mes 0">
-                <p>Si de verdad da igual dónde comparemos, con la fecha focal en 0 debe salir el mismo número:</p>
-                <Formula>
-                  {'15.000.000 = frac{6.000.000}{(1,018)^5} + frac{X}{(1,018)^{10}}\n15.000.000 − 5.487.978 = frac{X}{1,195302}\nX = 9.512.022 × 1,195302'}
-                </Formula>
-                <Formula>{'X ≈ $11.369.742 ✓'}</Formula>
-                <p>
-                  <R>Misma respuesta</R>. Eso es lo que hace especial al interés compuesto.
-                </p>
-              </Paso>
-
-              <Paso titulo="Interpretar el resultado">
-                <Formula>{'6.000.000 + 11.369.742 = $17.369.742\n17.369.742 − 15.000.000 = $2.369.742'}</Formula>
-                <p>
-                  Pagar $6.000.000 en el mes 5 y $11.369.742 en el mes 10 equivale exactamente a los $15.000.000
-                  recibidos hoy, al 1,8 % mensual. Los $2.369.742 de más son los intereses de la operación.
-                </p>
-              </Paso>
-            </Pasos>
-          </Como>
-        </Example>
-      </Section>
-
-      <Section n="8.5" title="Errores frecuentes">
-        <Callout tipo="error">
-          <ul>
-            <li>Sumar pagos de fechas distintas sin trasladar.</li>
-            <li>Contar mal las distancias k: el abono del mes 5 dista 5 períodos del mes 10, no 10.</li>
-            <li>Mezclar convenciones: trasladar unos flujos con interés simple y otros con compuesto.</li>
-          </ul>
+        <Table
+          head={['Dirección del traslado', 'Operación']}
+          rows={[
+            ['Hacia el futuro, k períodos', 'Multiplicar por (1 + i)ᵏ'],
+            ['Hacia el presente, k períodos', 'Dividir entre (1 + i)ᵏ'],
+          ]}
+        />
+        <Callout tipo="clave" titulo="La buena noticia">
+          <p>
+            A interés compuesto, el resultado <strong>no depende de la fecha focal</strong>. Puedes elegir la más cómoda y
+            la solución será la misma.
+          </p>
         </Callout>
       </Section>
 
-      <Section n="8.6" title="Preguntas y ejercicios">
-        <Exercise
-          n={1}
-          tipo="Conceptual"
-          pregunta="¿Por qué a interés compuesto la fecha focal es irrelevante y a interés simple no?"
-        >
-          <p>
-            Porque (1+i)ᵃ·(1+i)ᵇ = (1+i)⁽ᵃ⁺ᵇ⁾ hace consistentes los traslados encadenados, mientras que el factor lineal
-            (1 + i·n) no cumple esa propiedad.
-          </p>
-        </Exercise>
+      <Section n="8.2" title="Los cuatro pasos">
+        <Table
+          head={['Paso', 'Acción', 'Consejo']}
+          rows={[
+            ['1', 'Dibujar deudas y pagos en sus fechas', 'Declara el punto de vista'],
+            ['2', 'Elegir una fecha focal', 'La más lejana suele evitar divisiones'],
+            ['3', 'Trasladar todo a esa fecha', '× hacia el futuro; ÷ hacia el presente'],
+            ['4', 'Plantear Σ deudas = Σ pagos', 'Despeja solo después de trasladar'],
+          ]}
+        />
+        <Formula highlight>{'Σ "deudas en la fecha focal" = Σ "pagos en la fecha focal"'}</Formula>
+        <p>
+          Elegir el momento más lejano convierte normalmente todos los traslados en multiplicaciones y reduce errores de
+          redondeo.
+        </p>
+      </Section>
 
-        <Exercise
-          n={2}
-          tipo="Cálculo"
-          pregunta="Una deuda de $25.000.000 de hoy al 1,2 % mensual se paga con dos cuotas iguales X en los meses 3 y 9. Halla X."
-        >
-          <p>
-            <Formula>{'25.000.000 = frac{X}{(1,012)^3} + frac{X}{(1,012)^9}\n25.000.000 = X(0,964847 + 0,898205) = 1,863052 · X\nX ≈ $13.418.843'}</Formula>
-          </p>
-        </Exercise>
+      <Section n="8.3" title="Calculadora de cuotas equivalentes">
+        <p>Compara el resultado compuesto con otras configuraciones y fechas de pago.</p>
+        <ValueEquationCalc inicial={{ modo: 'compuesto', deuda: 20000000, iPct: 1.5, t1: 4, t2: 8 }} />
+      </Section>
 
-        <Exercise
-          n={3}
-          tipo="Interpretación"
-          pregunta="Redibuja el flujo del ejemplo anterior desde el punto de vista del banco. ¿Qué cambia?"
-        >
+      <Section n="8.4" title="Ejemplo: abono intermedio y pago final">
+        <p>
+          Una persona recibe hoy <strong>$10.000.000</strong> al <strong>2 % mensual compuesto</strong>. Pagará{' '}
+          <strong>$4.000.000 en el mes 6</strong> y un saldo X en el mes 12.
+        </p>
+        <CashFlowDiagram
+          n={12}
+          unidad="meses"
+          pov="el deudor"
+          flows={[{ t: 0, monto: 10000000 }, { t: 6, monto: -4000000 }, { t: 12, monto: -8177768.27, label: 'X' }]}
+        />
+        <Exercise n="8.1" tipo="Ejemplo resuelto" pregunta="Calcula X con fecha focal en el mes 12 y comprueba desde el mes 0.">
+          <Table
+            head={['Flujo', 'Origen', 'Distancia', 'Factor', 'Valor en t = 12']}
+            numeric={[4]}
+            rows={[
+              ['$10.000.000', 'mes 0', '12 períodos', '(1,02)¹² = 1,26824179', '$12.682.417,95'],
+              ['$4.000.000', 'mes 6', '6 períodos', '(1,02)⁶ = 1,12616242', '$4.504.649,68'],
+              ['X', 'mes 12', '0 períodos', '1', 'X'],
+            ]}
+          />
+          <Formula>{'12.682.417,95 = 4.504.649,68 + X'}</Formula>
+          <Formula highlight>{'X = $8.177.768,27'}</Formula>
+          <p>Comprobación con fecha focal 0:</p>
+          <Formula>{'10.000.000 = frac{4.000.000}{(1,02)^6} + frac{X}{(1,02)^{12}}'}</Formula>
           <p>
-            Solo los signos: el préstamo es una salida (flecha hacia abajo) en el mes 0 y los dos pagos son entradas
-            (flechas hacia arriba). Las magnitudes y la ecuación de valor son idénticas.
+            Ambas fechas producen el mismo X. Pagar $4.000.000 en el mes 6 y $8.177.768,27 en el 12 equivale exactamente
+            al préstamo inicial a la tasa pactada.
           </p>
         </Exercise>
       </Section>
 
-      <Section n="8.7" title="Aplicación real">
-        <Callout tipo="real">
-          <p>
-            Reestructurar un crédito —cambiarle las condiciones cuando alguien no puede pagar como había pactado—, la compra
-            de cartera —cuando un banco te «compra» la deuda que tienes con otro y te ofrece mejores condiciones—, juntar
-            varias deudas en una sola cuota, y la base de las <strong>tablas de amortización</strong>
-            <Aclara>el cuadro que muestra, cuota por cuota, cuánto va para intereses y cuánto rebaja la deuda</Aclara>{' '}
-            con que se pagan las hipotecas y los créditos de vehículo.
-          </p>
+      <Section n="8.5" title="Ejemplo: dos deudas convertidas en un solo pago">
+        <p>
+          Una empresa debe <strong>$3.000.000 en el mes 3</strong> y <strong>$5.000.000 en el mes 9</strong>. Propone un
+          único pago X en el mes 6, con tasa de 2 % mensual compuesto.
+        </p>
+        <Callout tipo="nota" titulo="La fecha focal está en medio">
+          <p>Una deuda viaja hacia el futuro y la otra hacia el presente; se usan las dos direcciones en el mismo problema.</p>
         </Callout>
+        <CashFlowDiagram
+          n={9}
+          unidad="meses"
+          pov="el deudor"
+          flows={[{ t: 3, monto: -3000000 }, { t: 6, monto: -7895235.68, label: 'X' }, { t: 9, monto: -5000000 }]}
+        />
+        <Exercise n="8.2" tipo="Ejemplo resuelto" pregunta="Traslada ambas obligaciones al mes 6.">
+          <Table
+            head={['Obligación', 'Dirección', 'Operación', 'Valor en t = 6']}
+            numeric={[3]}
+            rows={[
+              ['$3.000.000, mes 3', '3 períodos al futuro', '× (1,02)³', '$3.183.624,00'],
+              ['$5.000.000, mes 9', '3 períodos al presente', '÷ (1,02)³', '$4.711.611,68'],
+            ]}
+          />
+          <Formula highlight>{'X = 3.183.624 + 4.711.611,68 = $7.895.235,68'}</Formula>
+          <p>
+            El pago único es menor que la suma nominal de $8.000.000 porque la obligación mayor se adelanta tres meses,
+            mientras la menor se aplaza tres meses. El efecto neto reduce el valor equivalente.
+          </p>
+        </Exercise>
+      </Section>
+
+      <Section n="8.6" title="Por qué la fecha focal es irrelevante">
+        <p>El factor compuesto cumple la propiedad de composición:</p>
+        <Formula highlight>{'(1 + i)^a · (1 + i)^b = (1 + i)^{a + b}'}</Formula>
+        <p>
+          Trasladar de 0 a k y después de k a n da exactamente lo mismo que trasladar de 0 a n de una vez. El factor
+          simple no posee esa propiedad:
+        </p>
+        <Formula>{'(1 + i·a)(1 + i·b) = 1 + i(a + b) + i^2ab ≠ 1 + i(a + b)'}</Formula>
+        <p>El término i²ab sobrante son precisamente los intereses sobre intereses que el régimen simple ignora.</p>
+        <Exercise n="+" tipo="Profundización opcional" pregunta="Ver la equivalencia algebraica en el ejemplo 8.1">
+          <Formula>{'X = (10.000.000 - frac{4.000.000}{(1,02)^6})(1,02)^{12}'}</Formula>
+          <Formula>{'X = 10.000.000(1,02)^{12} - 4.000.000(1,02)^6'}</Formula>
+          <p>
+            La última línea es exactamente la ecuación con fecha focal en el mes 12. Cambiar de focal equivale a
+            multiplicar toda una igualdad por una constante no nula, lo cual no cambia su solución.
+          </p>
+        </Exercise>
+      </Section>
+
+      <Section n="8.7" title="Los cinco errores de las ecuaciones de valor">
+        <Table
+          head={['Error', 'Por qué está mal', 'Cómo evitarlo']}
+          rows={[
+            ['Sumar fechas distintas sin trasladar', 'Ignora el valor del dinero en el tiempo', 'Todo flujo lleva su factor'],
+            ['Contar mal la distancia k', 'Mes 6 a mes 12 son 6 períodos, no 12', 'Marca distancias en el diagrama'],
+            ['Mezclar simple y compuesto', 'Usa máquinas de traslado incompatibles', 'Declara el régimen al inicio'],
+            ['Multiplicar solo un sumando', 'Debe trasladarse toda la igualdad', 'Usa paréntesis explícitos'],
+            ['Redondear factores intermedios', 'El error crece con el capital', 'Conserva precisión hasta el final'],
+          ]}
+        />
+      </Section>
+
+      <Section n="8.8" title="Ejercicios">
+        <Exercise n={1} tipo="Conceptual" pregunta="¿Por qué la fecha focal es irrelevante en compuesto y no en simple?">
+          <p>
+            Porque los factores compuestos se componen: (1 + i)ᵃ(1 + i)ᵇ = (1 + i)ᵃ⁺ᵇ. En simple aparece el término
+            adicional i²ab y se rompe esa consistencia.
+          </p>
+        </Exercise>
+        <Exercise n={2} tipo="Cuotas" pregunta="Una deuda de $20.000.000 hoy al 1,5 % mensual se paga con dos cuotas iguales en los meses 4 y 8. Halla X.">
+          <Formula>{'20.000.000 = frac{X}{(1,015)^4} + frac{X}{(1,015)^8}'}</Formula>
+          <p>20.000.000 = 1,82989535X, por tanto <strong>X = $10.929.586,75</strong>.</p>
+        </Exercise>
+        <Exercise n={3} tipo="Diagrama" pregunta="Redibuja el ejemplo 8.1 desde el punto de vista del banco. ¿Qué cambia?">
+          <p>Solo los signos: el préstamo es una salida y los pagos son entradas. Los valores numéricos no cambian.</p>
+        </Exercise>
+        <Exercise n={4} tipo="Verificación" pregunta="Resuelve el ejercicio 2 con fecha focal en el mes 8.">
+          <Formula>{'20.000.000(1,015)^8 = X(1,015)^4 + X'}</Formula>
+          <p>22.529.851,74 = 2,06136355X, por tanto <strong>X = $10.929.586,75</strong>, idéntico.</p>
+        </Exercise>
       </Section>
     </>
   );

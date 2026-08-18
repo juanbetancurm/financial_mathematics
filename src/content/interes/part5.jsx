@@ -1,114 +1,159 @@
-import { Callout, Exercise, Formula, Phase, Phases, Section, Table } from '../../components/ui';
-import SimpleVsCompoundLab from '../../components/calc/SimpleVsCompoundLab';
+import { Callout, Exercise, Formula, Section, Table } from '../../components/ui';
+import CompoundComparisonLab from '../../components/calc/CompoundComparisonLab';
 
 export default function Part5() {
   return (
     <>
-      <Section n="5.1" title="El problema que se aborda">
+      <Section n="5.1" title="El problema">
         <p>
-          En el interés simple los intereses ganados quedan «muertos»: no producen nada. Pero cualquier ahorrador con cabeza
+          En el interés simple, los intereses ganados quedan «muertos»: no producen nada. Pero un ahorrador racional
           reinvierte lo que gana, y un banco que no cobra intereses sobre los intereses vencidos está regalando dinero.
-          El <strong>interés compuesto</strong> modela la realidad dominante del sistema financiero: los intereses de
-          cada período <strong>se suman al capital</strong> y, desde ese momento, también generan intereses.
+          El <strong>interés compuesto</strong> representa esa realidad: cada interés se incorpora a la base y empieza a
+          trabajar por su cuenta.
         </p>
-
-        <Callout tipo="vocab">
-          <ul>
-            <li>
-              <strong>Capitalizar:</strong> convertir los intereses en capital, o sea, sumarlos al montón sobre el que se
-              calcularán los intereses siguientes. Desde ese momento, esos intereses también generan intereses.
-            </li>
-            <li>
-              <strong>Período de capitalización:</strong> el intervalo de tiempo al final del cual los intereses se
-              capitalizan (mensual, trimestral, semestral, anual…). Es un dato esencial de toda operación compuesta:
-              «3 % mensual» dice que cada mes los intereses se incorporan al capital. Convención: si no se menciona, se
-              asume anual.
-            </li>
-          </ul>
+        <Callout tipo="vocab" titulo="Tres definiciones para el cuaderno">
+          <p>
+            <strong>Interés compuesto:</strong> los intereses ganados se suman al capital y, desde ese momento, también
+            empiezan a generar intereses.
+          </p>
+          <p>
+            <strong>Capitalizar:</strong> convertir los intereses en capital, sumándolos a la base sobre la que se
+            calcularán los próximos intereses.
+          </p>
+          <p>
+            <strong>Período de capitalización:</strong> intervalo al final del cual se capitalizan los intereses: mes,
+            trimestre, semestre, año, etc.
+          </p>
+        </Callout>
+        <Callout tipo="error" titulo="No es un detalle del contrato">
+          <p>
+            «3 % mensual» significa que <em>cada mes</em> se aplica el 3 % y el interés resultante se incorpora al capital.
+            Una tasa sin período está incompleta; si no se menciona ninguno, se asume anual por convención.
+          </p>
         </Callout>
       </Section>
 
-      <Section n="5.2" title="Las tres formas de entenderlo">
-        <Phases>
-          <Phase level={1}>
-            <p>
-              Vuelve al préstamo a tu hermano: $200 al 4 % mensual, pero ahora con una regla nueva. El primer mes gana
-              $8, y esos $8 <strong>se pegan</strong> a la deuda: ahora debe $208. El segundo mes el 4 % se calcula sobre
-              $208, o sea $8,32, y la deuda pasa a $216,32. Cada mes el «agradecimiento» es un poquito mayor que el
-              anterior, porque se calcula sobre una cantidad cada vez más grande. Es como una bola de nieve rodando
-              cuesta abajo: crece, y al crecer, recoge todavía más nieve en cada vuelta. Eso es capitalizar: la ganancia
-              se convierte en parte de la bola.
-            </p>
-          </Phase>
-
-          <Phase level={2}>
-            <p>
-              <strong>Definición.</strong> En el interés compuesto, los intereses devengados en cada período se
-              capitalizan, formando un nuevo capital sobre el cual se liquidan los intereses del período siguiente.
-            </p>
-            <Table
-              head={['Interés simple', 'Interés compuesto']}
-              rows={[
-                ['El capital base nunca cambia', 'El capital cambia cada período (crece)'],
-                ['La tasa se aplica siempre sobre lo mismo', 'La tasa se aplica sobre una base cada vez mayor'],
-                ['Intereses periódicos iguales', 'Intereses periódicos crecientes'],
-                ['Crecimiento lineal (recta)', 'Crecimiento exponencial (curva)'],
-              ]}
-            />
-            <Callout tipo="nota" titulo="Una ilustración clásica: el esquema de Ponzi">
-              <p>
-                Un deudor debe $200 al 4 % mensual; para pagar pide prestados $208, luego $216,32, luego $224,97… La
-                deuda crece en razón geométrica de 1,04 cada mes. El interés compuesto es exactamente ese motor
-                multiplicativo: para bien del ahorrador, o para mal del deudor que no paga.
-              </p>
-            </Callout>
-          </Phase>
-
-          <Phase level={3}>
-            <p>
-              El interés compuesto define la dinámica recursiva F_k = F_&#123;k−1&#125;·(1 + i), con F_0 = P, donde i es
-              la tasa periódica y cada paso k corresponde a un período de capitalización. La solución de la recurrencia
-              es
-            </p>
-            <Formula highlight>{'F_n = P(1 + i)^n'}</Formula>
-            <p>
-              una progresión geométrica de razón (1 + i). Supuestos: (a) capitalización íntegra de los intereses al final
-              de cada período; (b) tasa constante; (c) reinversión implícita a la misma tasa i. Esta última es una
-              limitación práctica importante: si las tasas de mercado varían, la fórmula básica sobreestima o subestima
-              el resultado, lo que motiva las fórmulas de tasa variable F = P(1+i₁)(1+i₂)···(1+i_n).
-            </p>
-            <p>
-              El período de capitalización m —la frecuencia con la que se capitaliza dentro de un año— es parte de la
-              especificación del contrato: una tasa «12 % anual capitalizable mensualmente» no produce el mismo monto que
-              «12 % anual capitalizable trimestralmente». Eso se desarrolla en la Parte 9.
-            </p>
-          </Phase>
-        </Phases>
-      </Section>
-
-      <Section n="5.3" title="La recta y la curva, lado a lado">
+      <Section n="5.2" title="La bola de nieve: intereses que trabajan">
         <p>
-          Con plazos cortos la diferencia entre los dos modelos parece un detalle. Alarga el número de períodos y la
-          franja sombreada entre las dos curvas —los intereses que produjeron los intereses— deja de ser un detalle.
+          Imagina un préstamo de $100 al 5 % mensual. La regla nueva es sencilla: al terminar cada mes, el interés se
+          «pega» a la deuda.
         </p>
-        <SimpleVsCompoundLab />
+        <Table
+          head={['Mes', 'Base del cálculo', 'Interés del mes', 'Nueva deuda']}
+          numeric={[2, 3]}
+          rows={[
+            ['1', '$100,00', '$5,00', '$105,00'],
+            ['2', '$105,00 —ya incluye el interés anterior—', '$5,25', '$110,25'],
+            ['3', '$110,25', '$5,51', '$115,76'],
+          ]}
+        />
+        <p>
+          El interés crece porque la tasa se aplica sobre una cantidad cada vez mayor. La metáfora de la bola de nieve
+          es exacta: al crecer la bola, recoge más nieve en la siguiente vuelta.
+        </p>
+        <Formula>{'F_k = F_{k-1}(1 + i)'}</Formula>
+        <Callout tipo="clave">
+          <p>
+            Con una tasa positiva y sin retiros, <strong>base mayor → interés mayor</strong>. Esa base cambiante es toda la
+            diferencia frente al interés simple.
+          </p>
+        </Callout>
       </Section>
 
-      <Section n="5.4" title="Preguntas de comprensión">
-        <Exercise n={1} tipo="Conceptual" pregunta="¿Qué significa exactamente «capitalizar» un interés?">
-          <p>Sumarlo al capital para que en adelante también genere intereses.</p>
+      <Section n="5.3" title="Simple y compuesto, cara a cara">
+        <Table
+          head={['Aspecto', 'Interés simple', 'Interés compuesto']}
+          rows={[
+            ['Capital base', 'Nunca cambia', 'Cambia cada período'],
+            ['Intereses periódicos', 'Iguales', 'Crecientes si i > 0'],
+            ['Tipo de crecimiento', 'Lineal: una recta', 'Exponencial: una curva'],
+            ['Regla de un período', 'Fₖ = Fₖ₋₁ + P·i', 'Fₖ = Fₖ₋₁(1 + i)'],
+            ['Operación repetida', 'Sumar P·i', 'Multiplicar por (1 + i)'],
+            ['Fórmula resultante', 'F = P(1 + i·n)', 'F = P(1 + i)ⁿ'],
+          ]}
+        />
+        <Callout tipo="clave" titulo="La diferencia entera en una línea">
+          <p>
+            En el simple se repite una <strong>suma</strong>, por eso aparece el producto i·n. En el compuesto se repite
+            una <strong>multiplicación</strong>, por eso aparece la potencia (1 + i)ⁿ.
+          </p>
+        </Callout>
+      </Section>
+
+      <Section n="5.4" title="Laboratorio: ver cómo nace la diferencia">
+        <p>
+          Usa el mismo capital y la misma tasa en ambos regímenes. Avanza período por período: primero observa cuánto se
+          suma, después construye las ecuaciones y finalmente revisa la huella completa en la tabla.
+        </p>
+        <CompoundComparisonLab />
+      </Section>
+
+      <Section n="5.5" title="Ejemplo: los dos regímenes, lado a lado">
+        <p>
+          Un ahorrador deposita <strong>$1.000.000</strong> durante <strong>6 meses</strong> al{' '}
+          <strong>3 % mensual</strong>. Una oferta usa interés simple y la otra capitaliza cada mes.
+        </p>
+        <Exercise n="5.1" tipo="Ejemplo resuelto" pregunta="Calcula el saldo mes a mes y explica la diferencia final.">
+          <Table
+            head={['Mes', 'Simple: interés', 'Simple: saldo', 'Compuesto: interés', 'Compuesto: saldo']}
+            numeric={[1, 2, 3, 4]}
+            rows={[
+              ['1', '$30.000', '$1.030.000', '$30.000,00', '$1.030.000,00'],
+              ['2', '$30.000', '$1.060.000', '$30.900,00', '$1.060.900,00'],
+              ['3', '$30.000', '$1.090.000', '$31.827,00', '$1.092.727,00'],
+              ['4', '$30.000', '$1.120.000', '$32.781,81', '$1.125.508,81'],
+              ['5', '$30.000', '$1.150.000', '$33.765,26', '$1.159.274,07'],
+              ['6', '$30.000', '$1.180.000', '$34.778,22', '$1.194.052,29'],
+            ]}
+          />
+          <Formula highlight>{'$1.194.052,29 - $1.180.000 = $14.052,29'}</Formula>
+          <p>
+            En la columna simple el interés nunca cambia porque la base siempre es $1.000.000. En la compuesta pasa de
+            $30.000 a $34.778,22. Los $14.052,29 finales son exactamente los intereses que ganaron los intereses:
+            capital, tasa y plazo fueron idénticos.
+          </p>
         </Exercise>
-        <Exercise n={2} tipo="Conceptual" pregunta="¿Por qué a interés compuesto los intereses de cada período son crecientes?">
-          <p>Porque la base de cálculo crece cada período: la tasa es la misma, pero se aplica sobre más dinero.</p>
+      </Section>
+
+      <Section n="5.6" title="Identificar el período de capitalización">
+        <p>
+          Un estudiante encuentra tres anuncios: «2,5 % mensual», «1,2 % trimestral» y «18 % anual» sin ninguna otra
+          aclaración. Debe identificar cada cuánto se capitaliza y qué tasa se aplica en ese momento.
+        </p>
+        <Exercise n="5.2" tipo="Lectura de tasas" pregunta="Interpreta correctamente los tres anuncios.">
+          <Table
+            head={['Anuncio', 'Período de capitalización', 'Tasa aplicada', 'Razón']}
+            rows={[
+              ['2,5 % mensual', 'Mensual', '2,5 % cada mes', 'La tasa nombra su propio período'],
+              ['1,2 % trimestral', 'Trimestral', '1,2 % cada trimestre', 'El período viene unido a la tasa'],
+              ['18 % anual', 'Anual, por convención', '18 % al año', 'No se anunció otro período'],
+            ]}
+          />
+          <p>
+            Más adelante aparecerán anuncios como «24 % anual capitalizable trimestralmente», donde el número anunciado
+            no es la tasa aplicada en cada trimestre. La Parte 9 enseña a traducirlos.
+          </p>
+        </Exercise>
+      </Section>
+
+      <Section n="5.7" title="Preguntas de comprensión">
+        <Exercise n={1} tipo="Conceptual" pregunta="¿Qué significa exactamente capitalizar un interés?">
+          <p>Sumarlo al capital al final del período de capitalización para que, desde entonces, también genere intereses.</p>
+        </Exercise>
+        <Exercise n={2} tipo="Conceptual" pregunta="¿Por qué los intereses compuestos de cada período son crecientes?">
+          <p>
+            Porque, si i &gt; 0 y no hay retiros, la base crece en cada período. Una tasa constante aplicada sobre una base
+            mayor produce un interés mayor.
+          </p>
         </Exercise>
         <Exercise
           n={3}
           tipo="Decisión"
-          pregunta="Si un banco te ofrece la misma tasa con capitalización mensual o semestral, ¿cuál prefieres como ahorrador y por qué?"
+          pregunta="Con la misma tasa anual, ¿prefieres capitalización mensual o semestral como ahorrador?"
         >
           <p>
-            Mensual: cuanto antes se capitaliza, antes empiezan los intereses a producir intereses. Como deudor, la
-            preferencia se invierte.
+            Mensual: cuanto antes se capitaliza un interés, antes empieza a producir sus propios intereses. La ventaja
+            está en cuándo se incorpora, no en repetir arbitrariamente la tasa anual.
           </p>
         </Exercise>
       </Section>

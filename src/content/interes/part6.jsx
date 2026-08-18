@@ -1,308 +1,190 @@
-import { Aclara, Aside, Callout, Como, Example, Exercise, Formula, Paso, Pasos, Phase, Phases, PorQue, Que, R, Section, Table } from '../../components/ui';
+import { Callout, Exercise, Formula, Section, Table } from '../../components/ui';
 import CashFlowDiagram from '../../components/CashFlowDiagram';
 import CompoundCalc from '../../components/calc/CompoundCalc';
 
 export default function Part6() {
   return (
     <>
-      <Section n="6.1" title="El problema que se aborda">
+      <Section n="6.1" title="La fórmula básica de la materia">
         <p>
-          El mismo de la Parte 1 —¿en cuánto se convierte P?, ¿cuánto vale hoy F?— pero bajo la regla realista de
-          capitalización. La fórmula resultante es, con razón, la <strong>fórmula básica de las matemáticas
-          financieras</strong>: casi todo lo demás en la materia (anualidades, amortizaciones, evaluación de proyectos)
-          se construye sobre ella.
+          Las preguntas son las mismas de siempre —¿en cuánto se convierte P?, ¿cuánto vale hoy F?— pero ahora bajo la
+          regla de capitalización. Anualidades, gradientes, amortizaciones y evaluación de proyectos se construyen sobre
+          esta fórmula.
         </p>
+        <h3>El punto de partida: un solo período</h3>
+        <p>Si al inicio hay un saldo S, al final del período hay:</p>
+        <Formula>{'S_{final} = S + S·i = S(1 + i)'}</Formula>
+        <p>
+          Factorizar convierte una suma en un producto. Ese paso explica por qué después aparecen potencias, no una
+          multiplicación de la tasa por el tiempo.
+        </p>
+        <Callout tipo="vocab" titulo="Factor de capitalización">
+          <p><strong>(1 + i)</strong>. Avanzar un período significa multiplicar el saldo por ese factor.</p>
+        </Callout>
       </Section>
 
-      <Section n="6.2" title="Construcción de la fórmula, período a período">
-        <p>Con P = $200, i = 8 % = 0,08 y n = 3 años:</p>
+      <Section n="6.2" title="Período a período: dónde nace el exponente">
+        <p>Sea Fₖ el saldo al final del período k, con F₀ = P:</p>
         <Table
-          head={['Momento', 'Cálculo', 'Saldo', 'Interés del año']}
-          numeric={[2, 3]}
+          head={['Período', 'Desarrollo', 'Resultado']}
           rows={[
-            ['Fin del año 1', '200 + 200 × 0,08 = 200 × 1,08', '$216,00', '$16,00'],
-            ['Fin del año 2', '216 × 1,08 (¡sobre capital + intereses!)', '$233,28', '$17,28'],
-            ['Fin del año 3', '233,28 × 1,08', '$251,94', '$18,66'],
+            ['1', 'F₁ = P + P·i', 'P(1 + i)'],
+            ['2', 'F₂ = F₁(1 + i) = [P(1 + i)](1 + i)', 'P(1 + i)²'],
+            ['3', 'F₃ = F₂(1 + i) = [P(1 + i)²](1 + i)', 'P(1 + i)³'],
+            ['4', 'F₄ = F₃(1 + i) = [P(1 + i)³](1 + i)', 'P(1 + i)⁴'],
           ]}
         />
-        <p>Cada año consiste en multiplicar por el mismo factor 1,08. Tres años equivalen a multiplicar tres veces:</p>
-        <Formula>{'F = 200 × 1,08 × 1,08 × 1,08 = 200 × (1,08)^3 = 251,94'}</Formula>
-        <Callout tipo="clave" titulo="Qué significa el exponente">
-          <p>
-            No es un atajo sin significado: <strong>cuenta cuántas veces se aplicó el factor de crecimiento</strong>, una
-            por cada período de capitalización.
-          </p>
-        </Callout>
-        <Formula highlight caption="El factor (1 + i)ⁿ se llama factor de capitalización en pago único: transforma un peso de hoy en su equivalente de dentro de n períodos.">
+        <p>
+          En el período 2 no aparece una regla nueva: el mismo factor está multiplicando dos veces, y eso es exactamente
+          lo que significa elevar al cuadrado. Después se usa aᵐ·aⁿ = aᵐ⁺ⁿ.
+        </p>
+        <Formula>{'F = P·(1 + i)(1 + i)(1 + i) … (1 + i)   "n factores"'}</Formula>
+        <Formula highlight caption="n cuenta cuántas veces se aplicó el factor; por eso i y n deben usar el mismo período.">
           {'F = P(1 + i)^n'}
         </Formula>
-        <p>
-          Compárese con el simple: a interés simple F = 200 × (1 + 0,08 × 3) = $248. Los <strong>$3,94</strong> de
-          diferencia son exactamente los «intereses sobre intereses». Con plazos cortos la diferencia es pequeña; con
-          plazos largos, enorme —crecimiento exponencial frente a lineal—.
-        </p>
-        <p>
-          <strong>Valor presente.</strong> Despejando P:
-        </p>
-        <Formula>{'P = frac{F}{(1 + i)^n}'}</Formula>
-        <p>
-          Dividir por (1+i)ⁿ «devuelve» un valor futuro al presente; a esta operación se le llama{' '}
-          <strong>descontar</strong>
-          <Aclara>traer al día de hoy una cantidad que está en el futuro</Aclara>, y al factor 1/(1+i)ⁿ se le llama
-          factor de descuento.
-        </p>
       </Section>
 
-      <Section n="6.3" title="Las tres formas de entenderlo">
-        <Phases>
-          <Phase level={1}>
-            <p>
-              Ya viste que la bola de nieve se multiplica por lo mismo en cada vuelta. Si cada vuelta la multiplica por
-              1,08 y da 3 vueltas, el tamaño final es el inicial multiplicado por 1,08 tres veces seguidas. Los
-              matemáticos, en lugar de escribir «×1,08 ×1,08 ×1,08», escriben (1,08)³. El numerito de arriba solo cuenta
-              las vueltas. Y si conoces el tamaño final de la bola y quieres saber cómo empezó, haces lo contrario:
-              divides por 1,08 tantas veces como vueltas dio.
-            </p>
-          </Phase>
-
-          <Phase level={2}>
-            <p>
-              El valor futuro se obtiene multiplicando el capital por (1 + i) una vez por período; el valor presente,
-              dividiendo. Ambas fórmulas son la misma ecuación despejada de dos maneras, y las dos exigen lo mismo que
-              siempre: que i y n estén en la misma unidad de tiempo.
-            </p>
-            <Formula>{'F = P(1 + i)^n          P = frac{F}{(1 + i)^n}'}</Formula>
-          </Phase>
-
-          <Phase level={3}>
-            <p>F(n) = P(1+i)ⁿ es la única solución de la recurrencia geométrica de la Parte 5. Propiedades relevantes:</p>
-            <ul>
-              <li>
-                <strong>Consistencia temporal:</strong> (1+i)ᵃ·(1+i)ᵇ = (1+i)⁽ᵃ⁺ᵇ⁾; trasladar de 0 a n directamente
-                equivale a trasladar de 0 a k y de k a n. Esto hace que la equivalencia compuesta sea una verdadera
-                relación de equivalencia independiente de la ruta, y que las ecuaciones de valor no dependan de la fecha
-                focal (Parte 8).
-              </li>
-              <li>
-                <strong>n fraccionario:</strong> la fórmula se extiende a n ∈ ℝ⁺ por convención exponencial; por ejemplo,
-                50 días con tasa mensual → n = 50/30.
-              </li>
-              <li>
-                <strong>Crecimiento exponencial:</strong> F(n) = P·e^(n·ln(1+i)); para i pequeño, ln(1+i) ≈ i, lo que
-                conecta con la capitalización continua.
-              </li>
-            </ul>
-            <p>
-              En una hoja de cálculo: VF(tasa; nper; pago; VA) y VA(tasa; nper; pago; VF), con la convención de signos
-              habitual —el VA se ingresa negativo si es un egreso—.
-            </p>
-          </Phase>
-        </Phases>
+      <Section n="6.3" title="Los dos caminos coinciden y aparece el valor presente">
+        <p>Con P = $100, i = 10 % anual y n = 3 años:</p>
+        <Table
+          head={['Fin del año', 'Cálculo recursivo', 'Fórmula cerrada', 'Interés del año']}
+          numeric={[3]}
+          rows={[
+            ['1', '100 × 1,10 = 110', '100(1,10)¹ = 110', '$10,00'],
+            ['2', '110 × 1,10 = 121', '100(1,10)² = 121', '$11,00'],
+            ['3', '121 × 1,10 = 133,10', '100(1,10)³ = 133,10', '$12,10'],
+          ]}
+        />
+        <p>
+          La potencia solo resume multiplicaciones sucesivas. A interés simple, el resultado sería $130; los $3,10 de
+          diferencia son intereses sobre intereses.
+        </p>
+        <Formula highlight caption="Descontar es capitalizar hacia atrás.">
+          {'P = frac{F}{(1 + i)^n} = F(1 + i)^{-n}'}
+        </Formula>
+        <Exercise n="+" tipo="Profundización opcional" pregunta="Demostración por inducción de Fₙ = P(1 + i)ⁿ">
+          <ul>
+            <li><strong>Base n = 0:</strong> F₀ = P(1 + i)⁰ = P.</li>
+            <li><strong>Hipótesis:</strong> supón Fₖ = P(1 + i)ᵏ.</li>
+            <li><strong>Paso:</strong> Fₖ₊₁ = Fₖ(1 + i) = P(1 + i)ᵏ(1 + i) = P(1 + i)ᵏ⁺¹.</li>
+          </ul>
+          <p>La sucesión de saldos es una progresión geométrica de razón (1 + i) y primer término P.</p>
+        </Exercise>
       </Section>
 
-      <Section n="6.4" title="Calculadora">
+      <Section n="6.4" title="Calculadora de valor futuro y presente">
+        <p>Cambia la incógnita y comprueba los cálculos hacia adelante o hacia atrás.</p>
         <CompoundCalc />
       </Section>
 
-      <Section n="6.5" title="Ejemplos resueltos">
-        <Example etiqueta="Ejemplo A · valor futuro" titulo="¿Cuánto acumula un depósito en 5 meses?">
-          <Que>
-            <p>
-              <strong>$2.000.000</strong> invertidos 5 meses al <strong>2,5 % mensual compuesto</strong>. ¿Cuánto se
-              acumula?
-            </p>
-          </Que>
-          <PorQue>
-            <p>Es la operación de ahorro más básica: proyectar el saldo final de un depósito con reinversión de intereses.</p>
-          </PorQue>
-          <Como>
-            <Pasos>
-              <Paso titulo="Anotar lo que sabemos">
-                <p>
-                  P = 2.000.000; i = 0,025 por mes; n = 5 meses. La tasa es mensual y el plazo está en meses: las
-                  unidades coinciden.
-                </p>
-              </Paso>
+      <Section n="6.5" title="Ejemplo: valor futuro">
+        <p>
+          Un ahorrador invierte <strong>$1.000.000</strong> al <strong>3 % mensual compuesto</strong> durante{' '}
+          <strong>6 meses</strong>. ¿Cuánto tendrá al final?
+        </p>
+        <Exercise n="6.1" tipo="Ejemplo resuelto" pregunta="Proyecta el monto y comprueba el resultado período a período.">
+          <ol>
+            <li>Las unidades coinciden: tasa mensual y n en meses.</li>
+            <li>F = P(1 + i)ⁿ = 1.000.000(1,03)⁶.</li>
+            <li>(1,03)⁶ = 1,19405230.</li>
+          </ol>
+          <Formula highlight>{'F = 1.000.000 × 1,19405230 = $1.194.052,29'}</Formula>
+          <p>
+            Comprobación: 1.030.000 → 1.060.900 → 1.092.727 → 1.125.508,81 → 1.159.274,07 → 1.194.052,29.
+            A interés simple habría ganado $180.000; los $14.052,29 adicionales son intereses sobre intereses.
+          </p>
+        </Exercise>
+      </Section>
 
-              <Paso titulo="Hacerlo primero a mano, mes a mes">
-                <p>Cada mes el saldo se multiplica por 1,025:</p>
-                <Table
-                  head={['Mes', 'Cálculo', 'Saldo']}
-                  numeric={[2]}
-                  rows={[
-                    ['1', '2.000.000 × 1,025', '$2.050.000,00'],
-                    ['2', '2.050.000 × 1,025', '$2.101.250,00'],
-                    ['3', '2.101.250 × 1,025', '$2.153.781,25'],
-                    ['4', '2.153.781,25 × 1,025', '$2.207.625,78'],
-                    ['5', '2.207.625,78 × 1,025', '$2.262.816,43'],
-                  ]}
-                />
-              </Paso>
-
-              <Paso titulo="Elegir la fórmula">
-                <p>Multiplicar cinco veces por lo mismo es exactamente lo que significa elevar a la quinta:</p>
-                <Formula>{'F = P(1 + i)^n'}</Formula>
-              </Paso>
-
-              <Paso titulo="Reemplazar los números">
-                <Formula>{'F = 2.000.000 × (1,025)^5\nF = 2.000.000 × 1,13140821'}</Formula>
-              </Paso>
-
-              <Paso titulo="Resultado">
-                <Formula highlight>{'F = $2.262.816,43'}</Formula>
-                <p>
-                  <R>Los dos caminos dan lo mismo</R>: la potencia no es más que un resumen de las cinco
-                  multiplicaciones de la tabla.
-                </p>
-              </Paso>
-
-              <Paso titulo="Comparar con el interés simple">
-                <Formula>{'"compuesto" → 2.262.816 − 2.000.000 = $262.816\n"simple" → 2.000.000 × 0,025 × 5 = $250.000'}</Formula>
-                <p>
-                  Los <strong>$12.816</strong> de diferencia son los intereses que ganaron los propios intereses.
-                </p>
-              </Paso>
-            </Pasos>
-          </Como>
-        </Example>
-
-        <Example etiqueta="Ejemplo B · comparación directa" titulo="Simple y compuesto sobre el mismo capital">
-          <Que>
-            <p>$2.000.000 al 2,5 % mensual durante 12 meses, con las dos reglas de acumulación.</p>
-          </Que>
-          <PorQue>
-            <p>Poner los dos modelos sobre la misma operación es la forma más nítida de medir cuánto vale reinvertir.</p>
-          </PorQue>
-          <Como>
-            <Pasos>
-              <Paso titulo="Calcularlo con la regla simple">
-                <Formula>{'F = P(1 + i·n)\nF = 2.000.000 × (1 + 12 × 0,025) = 2.000.000 × 1,30'}</Formula>
-                <Formula>{'F = $2.600.000'}</Formula>
-              </Paso>
-
-              <Paso titulo="Calcularlo con la regla compuesta">
-                <Formula>{'F = P(1 + i)^n\nF = 2.000.000 × (1,025)^{12} = 2.000.000 × 1,34488882'}</Formula>
-                <Formula highlight>{'F = $2.689.777,65'}</Formula>
-              </Paso>
-
-              <Paso titulo="Medir la diferencia">
-                <Formula>{'2.689.777,65 − 2.600.000 = $89.777,65'}</Formula>
-                <p>
-                  Esa brecha <R>crece cuanto más largo es el plazo</R>. Es la parte del rendimiento que existe solo
-                  porque los intereses se volvieron a poner a trabajar en vez de quedarse quietos.
-                </p>
-              </Paso>
-            </Pasos>
-          </Como>
-        </Example>
-
-        <Example etiqueta="Ejemplo C · valor presente" titulo="¿Cuánto hay que depositar hoy para llegar a la meta?">
-          <Que>
-            <p>
-              Una familia necesita <strong>$5.000.000</strong> dentro de 9 meses; el banco paga{' '}
-              <strong>1,2 % mensual</strong>. ¿Cuánto debe depositar hoy?
-            </p>
-          </Que>
-          <PorQue>
-            <p>Planificación de metas: convertir una necesidad futura en la acción concreta de hoy.</p>
-          </PorQue>
-          <Como>
-            <Pasos>
-              <Paso titulo="Anotar lo que sabemos">
-                <p>F = 5.000.000 (la meta); i = 0,012 por mes; n = 9 meses. Buscamos P, el depósito de hoy.</p>
-              </Paso>
-
-              <Paso titulo="Elegir la fórmula">
-                <p>El dato conocido está en el futuro y la incógnita en el presente, así que despejamos P:</p>
-                <Formula>{'P = frac{F}{(1 + i)^n}'}</Formula>
-              </Paso>
-
-              <Paso titulo="Calcular primero el factor de crecimiento">
-                <Formula>{'(1,012)^9 = 1,113332'}</Formula>
-              </Paso>
-
-              <Paso titulo="Reemplazar y dividir">
-                <Formula>{'P = frac{5.000.000}{1,113332}'}</Formula>
-                <Formula highlight>{'P ≈ $4.491.024'}</Formula>
-              </Paso>
-
-              <Paso titulo="Comprobar hacia adelante">
-                <Formula>{'4.491.024 × 1,113332 ≈ 5.000.000 ✓'}</Formula>
-                <p>
-                  Depositar $4.491.024 hoy alcanza justo la meta. Los <strong>$508.976</strong> que faltan{' '}
-                  <R>los pone el interés compuesto</R>, no la familia.
-                </p>
-              </Paso>
-            </Pasos>
-          </Como>
-          <CashFlowDiagram
-            n={9}
-            unidad="meses"
-            pov="la familia que ahorra"
-            flows={[
-              { t: 0, monto: -4491024 },
-              { t: 9, monto: 5000000, label: '5.000.000 (meta)' },
+      <Section n="6.6" title="Ejemplo: cuánto separa al simple del compuesto">
+        <p>Ahora conserva P = $1.000.000 e i = 3 % mensual, pero amplía el plazo a 12 meses.</p>
+        <Exercise n="6.2" tipo="Comparación" pregunta="Calcula ambos montos y mide la brecha.">
+          <Table
+            head={['Régimen', 'Fórmula', 'Cálculo', 'Resultado']}
+            numeric={[3]}
+            rows={[
+              ['Simple', 'F = P(1 + i·n)', '1.000.000(1 + 0,36)', '$1.360.000,00'],
+              ['Compuesto', 'F = P(1 + i)ⁿ', '1.000.000(1,03)¹²', '$1.425.760,89'],
+              ['Brecha', '', '', '$65.760,89'],
             ]}
           />
-        </Example>
-      </Section>
-
-      <Section n="6.6" title="Errores frecuentes">
-        <Callout tipo="error">
-          <ul>
-            <li>Multiplicar en vez de exponenciar: F = P(1 + i·n) es simple, no compuesto.</li>
-            <li>Incoherencia de unidades entre i y n: el error número uno de toda la materia.</li>
-            <li>
-              Creer que el valor presente «le quita» dinero al futuro. Descontar no es rebajar arbitrariamente: es
-              responder cuánto habría que invertir hoy para reproducir ese futuro.
-            </li>
-            <li>
-              Aplicar la fórmula básica cuando la tasa cambia período a período. En ese caso hay que usar
-              F = P(1+i₁)(1+i₂)···(1+i_n).
-            </li>
-          </ul>
-        </Callout>
-      </Section>
-
-      <Section n="6.7" title="Preguntas y ejercicios">
-        <Exercise n={1} tipo="Conceptual" pregunta="Explica con tus palabras por qué el exponente n aparece en la fórmula.">
-          <p>Porque cuenta las veces que se aplica el factor (1 + i), una por cada período de capitalización.</p>
-        </Exercise>
-
-        <Exercise
-          n={2}
-          tipo="Cálculo"
-          pregunta="$18.000.000 al 2,4 % mensual durante 50 días. Halla F. (Pista: n = 50/30.)"
-        >
           <p>
-            <Formula>{'F = 18.000.000 × (1,024)^{50/30} = 18.000.000 × 1,040319 ≈ $18.725.745'}</Formula>
-            <R>El plazo partido no es un problema</R>: el exponente admite valores que no son enteros.
-          </p>
-        </Exercise>
-
-        <Exercise n={3} tipo="Cálculo" pregunta="¿Cuál es el valor presente de $20.000 recibibles en 6 años al 25 % anual?">
-          <p>
-            <Formula>{'P = frac{20.000}{(1,25)^6} = frac{20.000}{3,814697} ≈ $5.242,88'}</Formula>
-            <R>A tasas altas, el futuro lejano vale poquísimo hoy.</R>
-          </p>
-        </Exercise>
-
-        <Exercise n={4} tipo="Interpretación" pregunta="¿Por qué un mismo F vale menos en presente cuanto mayor es i?">
-          <p>
-            Porque una tasa mayor significa que se necesita menos capital hoy para reproducir el mismo futuro. La
-            exigencia de rendimiento «encoge» el valor actual de las promesas.
+            A 6 meses la brecha era $14.052; a 12 meses es $65.761, casi cinco veces mayor aunque el plazo solo se
+            duplicó. Esa es la firma del crecimiento exponencial frente al lineal.
           </p>
         </Exercise>
       </Section>
 
-      <Section n="6.8" title="Aplicación real">
-        <Callout tipo="real">
+      <Section n="6.7" title="Ejemplo: valor presente">
+        <p>
+          Un padre necesitará <strong>$2.000.000</strong> para una matrícula dentro de <strong>6 meses</strong>. El banco
+          paga <strong>1,5 % mensual</strong>. ¿Cuánto debe depositar hoy?
+        </p>
+        <Exercise n="6.3" tipo="Ejemplo resuelto" pregunta="Trae la meta futura al presente y comprueba hacia adelante.">
+          <Formula>{'P = frac{2.000.000}{(1,015)^6} = frac{2.000.000}{1,09344326}'}</Formula>
+          <Formula highlight>{'P = $1.829.084,39'}</Formula>
+          <p>Comprobación: $1.829.084,39 × 1,09344326 = $2.000.000.</p>
           <p>
-            CDT y cuentas de ahorro, para saber en cuánto se convertirá un depósito; crecimiento de salarios con reajuste anual —un sueldo de
-            $3.000.000 con aumento del 8 % anual llega a 3.000.000 × (1,08)⁵ = <strong>$4.407.984</strong> en cinco
-            años—; inflación acumulada; y el precio justo que hoy tiene cualquier promesa de un pago único en el futuro.
+            Depositar ese valor hoy garantiza la meta; los $170.915,61 restantes los pone el interés compuesto, no el
+            ahorrador.
           </p>
-        </Callout>
+          <CashFlowDiagram
+            n={6}
+            unidad="meses"
+            pov="el ahorrador"
+            flows={[{ t: 0, monto: -1829084.39, label: 'depósito hoy' }, { t: 6, monto: 2000000, label: 'meta' }]}
+          />
+        </Exercise>
+      </Section>
+
+      <Section n="6.8" title="Ejemplo: plazo fraccionario">
+        <p>
+          Una inversión de <strong>$25.000.000</strong> al <strong>3 % mensual compuesto</strong> se liquida después de{' '}
+          <strong>38 días</strong>. Usa el mes comercial de 30 días.
+        </p>
+        <Exercise n="6.4" tipo="Ejemplo resuelto" pregunta="Convierte el plazo y calcula el monto.">
+          <Formula>{'n = frac{38}{30} = 1,2666… "meses"'}</Formula>
+          <Formula>{'F = 25.000.000(1,03)^{38/30} = 25.000.000 × 1,03815090'}</Formula>
+          <Formula highlight>{'F = $25.953.772,49'}</Formula>
+          <p>
+            El exponente fraccionario representa un período completo más una fracción de otro. Conserva todos los
+            decimales del factor y redondea solo el resultado final.
+          </p>
+        </Exercise>
+      </Section>
+
+      <Section n="6.9" title="Los cinco errores del valor futuro y presente">
+        <Table
+          head={['Error', 'Por qué está mal', 'Cómo evitarlo']}
+          rows={[
+            ['Multiplicar en vez de elevar', 'F = P(1 + i·n) pertenece al interés simple', 'Identifica el régimen antes de escribir'],
+            ['Mezclar unidades', 'i y n dejan de describir el mismo paso', 'Escribe la unidad junto a cada dato'],
+            ['Pensar que descontar quita dinero', 'En realidad busca el capital capaz de reproducir F', 'Comprueba capitalizando hacia adelante'],
+            ['Usar tasa constante cuando cambia', 'Se requiere P(1+i₁)(1+i₂)…(1+iₙ)', 'Lee si el contrato mantiene la tasa'],
+            ['Redondear el factor antes del final', 'El error se amplifica al multiplicarlo por P', 'Redondea únicamente el resultado'],
+          ]}
+        />
+      </Section>
+
+      <Section n="6.10" title="Ejercicios">
+        <Exercise n={1} tipo="Conceptual" pregunta="¿Por qué aparece el exponente n?">
+          <p>Porque cuenta cuántas veces se aplica el factor (1 + i), una vez por período de capitalización.</p>
+        </Exercise>
+        <Exercise n={2} tipo="Cálculo" pregunta="$25.000.000 al 3 % mensual durante 38 días. Halla F.">
+          <p>F = 25.000.000(1,03)³⁸⁄³⁰ = <strong>$25.953.772,49</strong>.</p>
+        </Exercise>
+        <Exercise n={3} tipo="Valor presente" pregunta="¿Cuánto valen hoy $10.000 recibibles en 5 años al 30 % anual?">
+          <p>P = 10.000/(1,30)⁵ = <strong>$2.693,29</strong>. El presente es apenas el 27 % del futuro.</p>
+        </Exercise>
+        <Exercise n={4} tipo="Interpretación" pregunta="¿Por qué un mismo F vale menos hoy cuanto mayor es i?">
+          <p>
+            Mecánicamente, aumenta el divisor (1 + i)ⁿ. Financieramente, una tasa mayor necesita menos capital presente
+            para reproducir la misma cantidad futura.
+          </p>
+        </Exercise>
+        <Exercise n={5} tipo="Aplicación" pregunta="Un salario de $200.000 se reajusta 20 % cada año. ¿Cuánto será en 5 años?">
+          <p>F = 200.000(1,20)⁵ = <strong>$497.664</strong>. Un reajuste acumulado usa el mismo mecanismo compuesto.</p>
+        </Exercise>
       </Section>
     </>
   );

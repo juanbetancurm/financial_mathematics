@@ -1,376 +1,276 @@
-import { Aclara, Aside, Callout, Como, Example, Exercise, Formula, Paso, Pasos, Phase, Phases, PorQue, Que, R, Section, Table } from '../../components/ui';
+import { Callout, Exercise, Formula, Section, Table } from '../../components/ui';
 import CreditCompareCalc from '../../components/calc/CreditCompareCalc';
 import RateConverterCalc from '../../components/calc/RateConverterCalc';
 
 export default function Part9() {
   return (
     <>
-      <Section n="9.1" title="El problema que se aborda">
+      <Section n="9.1" title="La babel de tasas">
         <p>
-          El mercado anuncia tasas de mil maneras: «36 % anual capitalizable mensualmente», «3 % mensual», «30 % efectivo
-          anual», «36 % trimestre anticipado»… Se suele hablar, con razón, de una verdadera <em>babel de tasas</em>.
-          ¿Cómo comparar créditos u opciones de ahorro anunciados en dialectos distintos? Se necesita (a) entender qué
-          promete cada forma de anunciar y (b) un procedimiento para traducirlas todas a una base común. Esa base común
-          es la <strong>tasa efectiva anual</strong>.
+          El mercado habla en dialectos distintos: «36 % anual capitalizable mensualmente», «3 % mensual», «30 %
+          efectivo anual», «36 % trimestre anticipado». Para comparar hay que entender cada anuncio y traducirlo a una
+          base común: la <strong>tasa efectiva anual (TEA)</strong>.
         </p>
-
-        <Callout tipo="vocab">
-          <ul>
-            <li>
-              <strong>Tasa periódica (i_p):</strong> la tasa que efectivamente se aplica en cada período de
-              capitalización. Por ejemplo, 3 % mensual.
-            </li>
-            <li>
-              <strong>Tasa nominal (J):</strong> una tasa <em>anual de nombre</em>, que solo sirve para calcular la
-              periódica: J = i_p × m, donde m es el número de capitalizaciones por año. «36 % capitalizable
-              mensualmente» significa i_p = 36 % / 12 = 3 % mensual. La nominal <strong>no</strong> mide el rendimiento
-              real del año; es una convención de anuncio.
-            </li>
-            <li>
-              <strong>Tasa efectiva anual (i_e):</strong> lo que de verdad se gana —o se paga— en un año, contando que
-              los intereses se van reinvirtiendo por el camino. Es la única tasa con la que se puede comparar todo.
-            </li>
-            <li>
-              <strong>Tasas equivalentes:</strong> dos tasas con períodos de capitalización distintos son equivalentes
-              si, aplicadas al mismo capital durante el mismo plazo, producen el mismo monto final, es decir, la misma
-              efectiva.
-            </li>
-          </ul>
+        <Table
+          head={['Capa', 'Símbolo', 'Qué representa', '¿Actúa sobre el dinero?']}
+          rows={[
+            ['Tasa periódica', 'iₚ', 'La aplicada al saldo en cada capitalización', 'Sí: es la que hace crecer'],
+            ['Tasa nominal', 'J', 'Una etiqueta anual para obtener iₚ', 'No: J nunca se aplica completa'],
+            ['Tasa efectiva anual', 'iₑ o TEA', 'Lo que realmente creció en un año', 'Sí: es el resultado anual'],
+          ]}
+        />
+        <Callout tipo="clave" titulo="La idea que desbloquea todo">
+          <p>
+            Una tasa periódica es efectiva para su propio período. «2 % mensual» ya es efectiva mensual: se usa
+            directamente. Lo que no significa es «24 % efectivo anual».
+          </p>
         </Callout>
       </Section>
 
-      <Section n="9.2" title="Las tres formas de entenderlo">
-        <Phases>
-          <Phase level={1}>
-            <p>
-              Imagina dos alcancías mágicas. Las dos dicen en su etiqueta «te doy 12 caramelos por cada 100 al año». Pero
-              la primera te entrega 1 caramelo cada mes, y tú lo metes de vuelta y ese caramelo también empieza a
-              producir. La segunda te entrega los 12 juntos al final. ¿Cuál es mejor? La primera: al final del año
-              tendrás un poco más de 12, porque tus caramelos nuevos también trabajaron. La etiqueta —los «12
-              anunciados»— es la tasa <strong>nominal</strong>: el nombre. Lo que de verdad terminas teniendo es la tasa{' '}
-              <strong>efectiva</strong>: la realidad. Y dos alcancías con etiquetas diferentes pueden ser «gemelas» si al
-              final del año te dejan exactamente igual de rico: eso son tasas equivalentes.
-            </p>
-          </Phase>
-
-          <Phase level={2}>
-            <p>
-              <strong>Relación nominal ↔ periódica</strong> (es una división o multiplicación, por definición):
-            </p>
-            <Formula caption="m = número de períodos de capitalización en el año: 12 mensual, 4 trimestral, 2 semestral…">
-              {'i_p = frac{J}{m}          J = i_p × m'}
-            </Formula>
-            <p>
-              <strong>Ecuación de la tasa efectiva</strong> (aquí sí hay matemática de verdad): invertir 1 peso durante
-              un año a la periódica i_p, capitalizando m veces, produce (1+i_p)^m. El crecimiento total del año es:
-            </p>
-            <Formula highlight>{'i_e = (1 + i_p)^m − 1 = (1 + frac{J}{m})^m − 1'}</Formula>
-            <p>
-              Es la fórmula del interés compuesto aplicada a un año, restándole el capital inicial —el −1— para quedarse
-              solo con el rendimiento.
-            </p>
-            <p>
-              <strong>Ejemplo:</strong> 24 % nominal capitalizable trimestralmente. i_p = 24 % / 4 = 6 % trimestral.
-              i_e = (1,06)⁴ − 1 = 1,262477 − 1 = <strong>26,25 % efectivo anual</strong>. El «24 %» del anuncio esconde
-              un costo real del 26,25 %.
-            </p>
-
-            <Callout tipo="clave" titulo="Cuatro hechos que hay que tener siempre presentes">
-              <ol>
-                <li>
-                  Si la capitalización es anual (m = 1), efectiva = nominal. En cualquier otro caso,{' '}
-                  <strong>efectiva &gt; nominal</strong>.
-                </li>
-                <li>
-                  A igual nominal, <strong>más capitalizaciones ⇒ mayor efectiva</strong>.
-                </li>
-                <li>
-                  Las tasas nominales con distintos períodos de capitalización <strong>no son comparables</strong> entre
-                  sí; solo las efectivas lo son.
-                </li>
-                <li>
-                  Las efectivas <strong>no se dividen ni se multiplican</strong> para cambiar de período: se les hallan
-                  equivalentes con raíces y potencias.
-                </li>
-              </ol>
-            </Callout>
-
-            <p>
-              <strong>Tasas equivalentes: los cuatro casos de conversión.</strong>
-            </p>
-            <Table
-              head={['Caso', 'Dada', 'Hallar', 'Herramienta']}
-              rows={[
-                ['1', 'Efectiva', 'Efectiva', '(1+i_A)^(períodos de A en B) = 1 + i_B'],
-                ['2', 'Efectiva', 'Nominal', 'raíz para hallar la periódica, luego × m'],
-                ['3', 'Nominal', 'Efectiva', '÷ m para la periódica, luego (1+i_p)^m − 1'],
-                ['4', 'Nominal', 'Nominal', 'pasar por la efectiva como puente'],
-              ]}
-            />
-            <p>
-              La regla maestra de todos los casos:{' '}
-              <strong>igualar los factores de crecimiento de un mismo plazo</strong>. Por ejemplo, si i_M es mensual e
-              i_T trimestral equivalente, en un trimestre deben producir lo mismo: (1+i_M)³ = (1+i_T).
-            </p>
-          </Phase>
-
-          <Phase level={3}>
-            <p>
-              Sea J la tasa nominal anual con frecuencia de capitalización m ∈ ℕ. La tasa periódica es i_p = J/m y el
-              factor anual de acumulación (1 + J/m)^m, de donde i_e(J, m) = (1 + J/m)^m − 1. Propiedades: i_e es
-              estrictamente creciente en m para J fijo; el límite cuando m → ∞ de (1+J/m)^m es e^J, lo que define la
-              capitalización continua y da la cota superior i_e ≤ e^J − 1.
-            </p>
-            <p>
-              Dos pares (J₁, m₁) y (J₂, m₂) son equivalentes si y solo si (1+J₁/m₁)^m₁ = (1+J₂/m₂)^m₂. La familia de
-              tasas periódicas equivalentes satisface (1+i_p)^m = 1 + i_e para cada frecuencia m, de donde
-            </p>
-            <Formula>{'i_p = (1 + i_e)^{1/m} − 1'}</Formula>
-            <p>
-              es decir: la conversión correcta entre efectivas de distinto período es <strong>geométrica</strong>
-              —raíces y potencias— y nunca aritmética. Existen además tasas <strong>anticipadas</strong>, en las que el
-              interés se cobra al inicio del período; su vencida equivalente es i = i_a / (1 − i_a).
-            </p>
-            <p>En una hoja de cálculo: INT.EFECTIVO(J; m) para nominal → efectiva, y TASA.NOMINAL(i_e; m) para el camino inverso.</p>
-          </Phase>
-        </Phases>
+      <Section n="9.2" title="MV, TV, SV… ¿qué significan?">
+        <p>
+          Una sigla de dos letras describe una tasa nominal anual: la primera indica cada cuánto se capitaliza
+          (M = mensual, T = trimestral, S = semestral); la segunda indica cuándo se cobra
+          (V = vencido, A = anticipado).
+        </p>
+        <Table
+          head={['Primera letra', 'Período', 'm por año']}
+          numeric={[2]}
+          rows={[
+            ['M', 'Mensual', '12'], ['B', 'Bimestral', '6'], ['T', 'Trimestral', '4'],
+            ['C', 'Cuatrimestral', '3'], ['S', 'Semestral', '2'], ['A', 'Anual', '1'],
+          ]}
+        />
+        <Callout tipo="vocab" titulo="Cómo leer 30 % TV">
+          <p>
+            «30 % nominal anual, capitalizable trimestralmente, con intereses vencidos». Su periódica es 30 % ÷ 4 =
+            <strong> 7,5 % trimestral</strong>.
+          </p>
+        </Callout>
       </Section>
 
-      <Section n="9.3" title="Traductor de tasas">
+      <Section n="9.3" title="Reconocer una tasa a primera vista">
+        <Callout tipo="clave" titulo="Regla de oro de la notación">
+          <p>
+            Las siglas MV, TV o SV son exclusivas de tasas <strong>nominales</strong>. Una efectiva se escribe EA,
+            efectiva mensual, trimestral, etc.
+          </p>
+        </Callout>
         <p>
-          Todo pasa por la efectiva anual. Introduce cualquier anuncio del mercado y observa cómo se traduce a las demás
-          formas, y en cuánto se equivocaría quien multiplicara o dividiera en lugar de radicar.
+          «12 % efectivo anual capitalizable mensualmente» es contradictorio: las efectivas no se capitalizan; resultan
+          de capitalizar tasas periódicas.
         </p>
+        <Table
+          head={['El enunciado dice…', 'Tipo', 'Qué hacer']}
+          rows={[
+            ['24 % MV o nominal capitalizable mensualmente', 'Nominal', 'Dividir entre m para obtener iₚ'],
+            ['2 % mensual o 7,5 % trimestral', 'Efectiva del período', 'Usarla directamente'],
+            ['26,82 % EA o efectivo anual', 'Efectiva anual', 'Usarla o hallar otra periódica con una raíz'],
+          ]}
+        />
+      </Section>
+
+      <Section n="9.4" title="Cómo se conectan nominal, periódica y efectiva">
+        <h3>Nominal ↔ periódica: una definición</h3>
+        <Formula>{'i_p = frac{J}{m}   J = i_p·m'}</Formula>
+        <h3>Periódica → efectiva: aquí sí aparece la capitalización</h3>
+        <p>Un peso capitalizado m veces a iₚ termina en (1 + iₚ)ᵐ. El crecimiento neto del año es:</p>
+        <Formula highlight>{'i_e = (1 + i_p)^m - 1 = (1 + frac{J}{m})^m - 1'}</Formula>
+        <Callout tipo="clave">
+          <p>
+            La nominal <strong>suma</strong> tasas periódicas; la efectiva las <strong>multiplica</strong>. La diferencia
+            son intereses sobre intereses.
+          </p>
+        </Callout>
+        <Table
+          head={['#', 'Hecho clave']}
+          rows={[
+            ['1', 'Si m = 1, efectiva = nominal. Si m > 1 e i > 0, efectiva > nominal'],
+            ['2', 'A igual nominal, más capitalizaciones producen mayor efectiva'],
+            ['3', 'Nominales con distinto m no son comparables; las efectivas sí'],
+            ['4', 'Las efectivas no se dividen ni multiplican para cambiar de período: se usan raíces y potencias'],
+          ]}
+        />
+        <Exercise n="+" tipo="Ilustración" pregunta="¿Por qué 12 % nominal mensual produce más que 12 % nominal semestral?">
+          <Table
+            head={['Frecuencia', 'iₚ', 'Parte simple', 'Interés sobre interés', 'TEA']}
+            numeric={[2, 3, 4]}
+            rows={[
+              ['Semestral', '6 %', '$120', '$3,60', '12,36 %'],
+              ['Mensual', '1 %', '$120', '$6,83', '12,68 %'],
+            ]}
+          />
+          <p>
+            La parte simple es idéntica. Toda la ventaja mensual proviene de que cada interés entra antes al capital y
+            trabaja por más tiempo.
+          </p>
+        </Exercise>
+      </Section>
+
+      <Section n="9.5" title="Los cuatro casos de conversión">
+        <Table
+          head={['Caso', 'Dada', 'Hallar', 'Procedimiento']}
+          rows={[
+            ['1', 'Efectiva', 'Efectiva de otro período', 'Igualar factores del mismo plazo'],
+            ['2', 'Efectiva', 'Nominal', 'Raíz para iₚ y después × m'],
+            ['3', 'Nominal', 'Efectiva', '÷ m para iₚ y después (1 + iₚ)ᵐ − 1'],
+            ['4', 'Nominal', 'Nominal', 'Pasar por una efectiva como puente'],
+          ]}
+        />
+        <Formula highlight>{'(1 + i_M)^3 = 1 + i_T'}</Formula>
+        <p>Esta igualdad dice que tres meses y un trimestre deben producir exactamente el mismo factor de crecimiento.</p>
+      </Section>
+
+      <Section n="9.6" title="Traductor interactivo de tasas">
+        <p>Selecciona el tipo de tasa de entrada y compara sus equivalentes antes de evaluar una oferta.</p>
         <RateConverterCalc />
       </Section>
 
-      <Section n="9.4" title="Ejemplos resueltos">
-        <Example etiqueta="Ejemplo A · nominal a efectiva (caso 3)" titulo="¿Cuál es el costo real de un crédito semestre vencido?">
-          <Que>
-            <p>Préstamo al <strong>18 % anual semestre vencido</strong>. Hallar la efectiva anual.</p>
-          </Que>
-          <PorQue>
-            <p>El deudor necesita el costo real anual para comparar contra otros bancos.</p>
-          </PorQue>
-          <Como>
-            <Pasos>
-              <Paso titulo="Traducir la nominal a la tasa que se aplica de verdad">
-                <p>
-                  «Semestre vencido» quiere decir que el año se parte en 2 semestres, así que m = 2. La tasa nominal
-                  solo sirve para esto:
-                </p>
-                <Formula>{'i_p = frac{J}{m} = frac{18 %}{2} = 9 % "semestral"'}</Formula>
-              </Paso>
-
-              <Paso titulo="Elegir la fórmula de la efectiva">
-                <Formula>{'i_e = (1 + i_p)^m − 1'}</Formula>
-              </Paso>
-
-              <Paso titulo="Reemplazar los números">
-                <Formula>{'i_e = (1,09)^2 − 1 = 1,1881 − 1'}</Formula>
-              </Paso>
-
-              <Paso titulo="Resultado">
-                <Formula highlight>{'i_e = 18,81 % "efectivo anual"'}</Formula>
-                <p>
-                  Los 0,81 puntos de más sobre el 18 % anunciado <R>no son un cobro escondido</R>: son el efecto de que
-                  los intereses del primer semestre se quedan trabajando durante el segundo.
-                </p>
-              </Paso>
-            </Pasos>
-          </Como>
-        </Example>
-
-        <Example etiqueta="Ejemplo B · efectiva a efectiva (caso 1)" titulo="¿Qué tasa trimestral equivale a una mensual?">
-          <Que>
-            <p>¿Qué tasa trimestral equivale al <strong>1,8 % mensual</strong>?</p>
-          </Que>
-          <PorQue>
-            <p>Cambiar la periodicidad de pago de un contrato sin alterar su costo real.</p>
-          </PorQue>
-          <Como>
-            <Pasos>
-              <Paso titulo="Contar cuántos períodos de la primera caben en la segunda">
-                <p>Un trimestre son 3 meses, así que la tasa mensual se aplica 3 veces dentro de un trimestre.</p>
-              </Paso>
-
-              <Paso titulo="Igualar los factores de crecimiento del mismo plazo">
-                <Formula>{'(1 + i_T) = (1 + i_M)^3'}</Formula>
-              </Paso>
-
-              <Paso titulo="Reemplazar los números">
-                <Formula>{'1 + i_T = (1,018)^3 = 1,054978'}</Formula>
-              </Paso>
-
-              <Paso titulo="Resultado">
-                <Formula highlight>{'i_T = 5,50 % "trimestral"'}</Formula>
-              </Paso>
-
-              <Paso titulo="Ver por qué no vale multiplicar">
-                <Formula>{'1,8 % × 3 = 5,4 % "— y está mal"'}</Formula>
-                <p>
-                  Faltan 0,10 puntos. Son <R>los intereses del primer mes ganando intereses</R> durante el segundo y el
-                  tercero.
-                </p>
-              </Paso>
-            </Pasos>
-          </Como>
-        </Example>
-
-        <Example etiqueta="Ejemplo C · comparar dos créditos" titulo="Misma nominal, distinta capitalización">
-          <Que>
-            <p>Elegir entre <strong>24 % MV</strong> (capitalización mensual) y <strong>24 % TV</strong> (trimestral).</p>
-          </Que>
-          <PorQue>
-            <p>Decisión real de endeudamiento: las nominales iguales engañan.</p>
-          </PorQue>
-          <Como>
-            <Pasos>
-              <Paso titulo="Traducir el primero a efectiva anual">
-                <p>«MV» significa mes vencido: el año se parte en 12, así que m = 12.</p>
-                <Formula>{'i_p = frac{24 %}{12} = 2 % "mensual"'}</Formula>
-                <Formula>{'i_e = (1,02)^{12} − 1 = 26,82 % "efectivo anual"'}</Formula>
-              </Paso>
-
-              <Paso titulo="Traducir el segundo a efectiva anual">
-                <p>«TV» significa trimestre vencido: el año se parte en 4, así que m = 4.</p>
-                <Formula>{'i_p = frac{24 %}{4} = 6 % "trimestral"'}</Formula>
-                <Formula>{'i_e = (1,06)^4 − 1 = 26,25 % "efectivo anual"'}</Formula>
-              </Paso>
-
-              <Paso titulo="Comparar en la misma base">
-                <Formula highlight>{'26,25 % < 26,82 %'}</Formula>
-                <p>
-                  <R>Conviene el 24 % TV.</R> Los dos anuncios decían «24 %», pero uno cuesta 0,57 puntos más al año.
-                </p>
-              </Paso>
-
-              <Paso titulo="Quedarse con la regla">
-                <p>
-                  A igual tasa anunciada, <strong>cuantas menos veces se capitalice, más barato para quien debe</strong>.
-                  Y al revés si eres tú quien ahorra.
-                </p>
-              </Paso>
-            </Pasos>
-          </Como>
-        </Example>
-
-        <Example etiqueta="Ejemplo D · nominal a nominal (caso 4)" titulo="La efectiva como puente entre dos anuncios">
-          <Que>
-            <p>
-              Convertir <strong>24 % capitalizable mensualmente</strong> en su nominal equivalente capitalizable
-              trimestralmente.
-            </p>
-          </Que>
-          <PorQue>
-            <p>
-              Dos anuncios distintos pueden esconder exactamente el mismo contrato. Traducirlos evita creer que uno es
-              más caro que el otro.
-            </p>
-          </PorQue>
-          <Como>
-            <Pasos>
-              <Paso titulo="Bajar de la nominal a la periódica">
-                <Formula>{'i_p = frac{24 %}{12} = 2 % "mensual"'}</Formula>
-              </Paso>
-
-              <Paso titulo="Pasar de mensual a trimestral">
-                <p>Tres meses caben en un trimestre, así que se aplica tres veces:</p>
-                <Formula>{'i_T = (1,02)^3 − 1 = 6,1208 % "trimestral"'}</Formula>
-              </Paso>
-
-              <Paso titulo="Subir de la periódica a la nominal">
-                <Formula>{'J = i_T × m = 0,061208 × 4'}</Formula>
-                <Formula highlight>{'J = 24,48 % "capitalizable trimestralmente"'}</Formula>
-              </Paso>
-
-              <Paso titulo="Comprobar que son la misma cosa">
-                <Formula>{'(1,02)^{12} − 1 = 26,82 %\n(1,061208)^4 − 1 = 26,82 % ✓'}</Formula>
-                <p>
-                  Cobrar 2 % cada mes y cobrar 6,12 % cada trimestre son <R>exactamente el mismo contrato</R>, contado
-                  de dos maneras. Las dos cuestan 26,82 % efectivo anual.
-                </p>
-              </Paso>
-            </Pasos>
-          </Como>
-        </Example>
+      <Section n="9.7" title="Ejemplo: la tasa real de una tarjeta de crédito">
+        <p>Una tarjeta anuncia <strong>24 % MV</strong>: nominal anual capitalizable mensualmente.</p>
+        <Exercise n="9.1" tipo="Caso 3 · nominal a efectiva" pregunta="Halla la tasa periódica y la TEA.">
+          <Formula>{'i_p = frac{24 %}{12} = 2 % "mensual"'}</Formula>
+          <Formula highlight>{'i_e = (1,02)^{12} - 1 = 26,8242 % "EA"'}</Formula>
+          <p>
+            El 24 % del anuncio nunca se aplica. El costo real anual es 26,82 %; los 2,82 puntos adicionales provienen
+            de los intereses sobre intereses.
+          </p>
+        </Exercise>
       </Section>
 
-      <Section n="9.5" title="Comparador de créditos">
+      <Section n="9.8" title="Ejemplo: nominal con capitalización trimestral">
+        <p>Un crédito se anuncia como <strong>36 % TV</strong>: nominal anual capitalizable trimestralmente.</p>
+        <Exercise n="9.2" tipo="Caso 3 · nominal a efectiva" pregunta="Calcula su costo efectivo anual.">
+          <Formula>{'i_p = frac{36 %}{4} = 9 % "trimestral"'}</Formula>
+          <Formula highlight>{'i_e = (1,09)^4 - 1 = 41,1582 % "EA"'}</Formula>
+          <p>El anuncio de 36 % esconde un costo real de 41,16 %, más de cinco puntos adicionales.</p>
+        </Exercise>
+      </Section>
+
+      <Section n="9.9" title="Ejemplo: efectiva de un período a otro">
+        <p>Un contrato paga <strong>2,2 % efectivo mensual</strong> y debe expresarse como tasa efectiva trimestral.</p>
+        <Exercise n="9.3" tipo="Caso 1" pregunta="Iguala el crecimiento de tres meses con el de un trimestre.">
+          <Formula>{'1 + i_T = (1 + i_M)^3 = (1,022)^3 = 1,06746265'}</Formula>
+          <Formula highlight>{'i_T = 6,7463 % "trimestral"'}</Formula>
+          <p>No es 2,2 × 3 = 6,6 %. La diferencia refleja la reinversión dentro del trimestre.</p>
+        </Exercise>
+      </Section>
+
+      <Section n="9.10" title="Ejemplo: efectiva a nominal">
         <p>
-          Pon la misma tasa nominal en los dos y cambia solo la frecuencia de capitalización: verás aparecer, en pesos,
-          la diferencia que el anuncio ocultaba.
+          Una distribuidora cobra <strong>18 % efectivo anual</strong>, pero su contrato exige expresarlo como nominal
+          semestral vencida.
         </p>
+        <Exercise n="9.4" tipo="Caso 2" pregunta="Halla la efectiva semestral y después la nominal SV.">
+          <Formula>{'i_p = (1 + 0,18)^{1/2} - 1 = 8,6278 % "semestral"'}</Formula>
+          <Formula highlight>{'J = 8,6278 % × 2 = 17,2556 % "SV"'}</Formula>
+          <Table
+            head={['Semestre', 'Base', 'Interés']}
+            numeric={[1, 2]}
+            rows={[
+              ['1', '$100,0000', '$8,6278'],
+              ['2', '$108,6278', '$9,3722'],
+              ['Total anual', '', '$18,0000'],
+            ]}
+          />
+          <p>
+            La nominal quedó por debajo del 18 % porque suma dos veces el interés del primer semestre e ignora que el
+            segundo se calculó sobre una base mayor. La nominal es la efectiva menos los intereses sobre intereses.
+          </p>
+        </Exercise>
+      </Section>
+
+      <Section n="9.11" title="Ejemplo: nominal a nominal">
+        <p>
+          Un proveedor cobra <strong>18 % SV</strong>, pero el cliente necesita la tasa nominal mensual equivalente sin
+          cambiar el costo real.
+        </p>
+        <Exercise n="9.5" tipo="Caso 4" pregunta="Usa una tasa efectiva como puente.">
+          <Table
+            head={['Paso', 'Operación', 'Resultado']}
+            rows={[
+              ['1', '18 % ÷ 2', '9 % semestral'],
+              ['2', '(1,09)¹⁄⁶ − 1', '1,4467 % mensual'],
+              ['3', '1,4467 % × 12', '17,3599 % MV'],
+            ]}
+          />
+          <p>Comprobación: (1,09)² = (1,014467)¹² = 1,1881; ambas etiquetas equivalen a 18,81 % EA.</p>
+          <Callout tipo="clave" titulo="El espejo del hecho 2">
+            <p>A igual efectiva, más capitalizaciones implican una nominal menor.</p>
+          </Callout>
+        </Exercise>
+      </Section>
+
+      <Section n="9.12" title="Comparar créditos con la misma nominal">
+        <p>Un empresario compara 30 % MV y 30 % TV. El número anunciado es el mismo; la capitalización no.</p>
+        <Exercise n="9.6" tipo="Comparación" pregunta="¿Cuál conviene al deudor?">
+          <Table
+            head={['Opción', 'Tasa periódica', 'TEA']}
+            rows={[
+              ['30 % MV', '2,5 % mensual', '34,4889 %'],
+              ['30 % TV', '7,5 % trimestral', '33,5469 %'],
+            ]}
+          />
+          <p><strong>Conviene 30 % TV</strong>: tiene casi un punto menos de costo real.</p>
+        </Exercise>
         <CreditCompareCalc />
       </Section>
 
-      <Section n="9.6" title="Errores frecuentes: los más costosos de toda la materia">
-        <Callout tipo="error">
-          <ul>
-            <li>
-              <strong>Multiplicar la mensual por 12</strong> para hallar la anual efectiva: eso da la nominal, que
-              subestima el costo real.
-            </li>
-            <li>
-              <strong>Dividir la efectiva anual entre 12</strong> para hallar la mensual. La correcta es la raíz
-              doceava: i_m = (1+i_e)^(1/12) − 1.
-            </li>
-            <li>
-              Comparar créditos por su tasa nominal («ambos dicen 24 %, da igual»): sin conocer m no hay comparación
-              válida.
-            </li>
-            <li>
-              Decir «12 % efectivo anual capitalizable mensualmente»: es una contradicción. Las efectivas no se
-              capitalizan, <em>resultan</em> de capitalizar.
-            </li>
-          </ul>
-        </Callout>
-      </Section>
-
-      <Section n="9.7" title="Preguntas y ejercicios">
-        <Exercise n={1} tipo="Conceptual" pregunta="¿Por qué la efectiva supera a la nominal siempre que m > 1?">
+      <Section n="9.13" title="Tres ofertas en dialectos distintos">
+        <p>Un deudor recibe tres cotizaciones: A = 2,4 % mensual; B = 30 % MV; C = 32 % EA.</p>
+        <Exercise n="9.7" tipo="Síntesis" pregunta="Convierte las tres a TEA y elige.">
+          <Table
+            head={['Banco', 'Conversión', 'TEA']}
+            numeric={[2]}
+            rows={[
+              ['A', '(1,024)¹² − 1', '32,9228 %'],
+              ['B', '2,5 % mensual → (1,025)¹² − 1', '34,4889 %'],
+              ['C', 'Ya es efectiva anual', '32,0000 %'],
+            ]}
+          />
+          <Formula highlight>{'C (32,00 %) < A (32,92 %) < B (34,49 %)'}</Formula>
           <p>
-            Porque los intereses intermedios se reinvierten y generan intereses adicionales dentro del mismo año. La
-            nominal solo suma; la efectiva multiplica.
-          </p>
-        </Exercise>
-
-        <Exercise n={2} tipo="Cálculo" pregunta="Halla la efectiva anual del 20 % nominal capitalizable trimestralmente.">
-          <p>
-            <Formula>{'i_p = frac{20 %}{4} = 5 % "trimestral"\ni_e = (1,05)^4 − 1 = 21,55 % "efectivo anual"'}</Formula>
-          </p>
-        </Exercise>
-
-        <Exercise n={3} tipo="Cálculo" pregunta="¿Qué tasa mensual equivale al 26,25 % efectivo anual?">
-          <p>
-            <Formula>{'i_m = (1,262477)^{1/12} − 1 = 1,96 % "mensual"'}</Formula>
-            Comprueba: <R>(1,019613)¹² ≈ 1,262477</R>.
-          </p>
-        </Exercise>
-
-        <Exercise
-          n={4}
-          tipo="Decisión"
-          pregunta="Un banco ofrece 12 % convertible anualmente y otro 11,3 % convertible mensualmente para un depósito a 12 meses. ¿Cuál conviene al ahorrador?"
-        >
-          <p>
-            12 % anual → 12 % EA. 11,3 % capitalizable mensualmente → (1 + 0,113/12)¹² − 1 = 11,90 % EA.{' '}
-            <R>Conviene el 12 % convertible anualmente</R>, aunque la diferencia de nominales «suene» a menos de un punto:
-            la capitalización mensual recupera 0,60 puntos, pero no los 0,70 que separan los anuncios.
+            Conviene el banco C. A simple vista, su 32 % parecía mayor que el 30 % de B; después de traducir, el orden es
+            exactamente el contrario. Comparar números sin convertir puede llevar a elegir la opción más cara.
           </p>
         </Exercise>
       </Section>
 
-      <Section n="9.8" title="Aplicación real">
-        <Callout tipo="real">
+      <Section n="9.14" title="Los errores más costosos de la materia">
+        <Table
+          head={['Error', 'Por qué falla', 'Operación correcta']}
+          rows={[
+            ['Multiplicar la mensual por 12 para la TEA', 'Eso produce una nominal', '(1 + iₘ)¹² − 1'],
+            ['Dividir la TEA entre 12', 'Ignora la reinversión dentro del año', '(1 + iₑ)¹⁄¹² − 1'],
+            ['Comparar créditos por su nominal', 'Sin m no hay comparación válida', 'Convertir ambos a TEA'],
+            ['Decir efectiva anual capitalizable mensualmente', 'Una efectiva resulta de capitalizar', 'Decidir si es nominal o efectiva'],
+            ['Poner MV o TV a una efectiva', 'Las siglas son exclusivas de nominales', 'Usar EA o efectiva del período'],
+          ]}
+        />
+        <Callout tipo="error" titulo="Por qué dividir 30 % EA entre 12 se pasa de la meta">
           <p>
-            Es la mejor defensa que tiene cualquier consumidor: leer la letra pequeña de las tarjetas de crédito —que
-            anuncian tasas mensuales pequeñitas escondiendo efectivas anuales enormes—, comparar CDT
-            <Aclara>certificados de depósito a término: un ahorro que se deja quieto en el banco por un plazo pactado</Aclara>{' '}
-            entre bancos, y entender por qué la ley obliga a publicar la tasa efectiva anual. La obliga justamente para
-            que nadie se pueda esconder detrás de un anuncio confuso.
+            30 % ÷ 12 = 2,5 % mensual, pero (1,025)¹² − 1 = 34,4889 %. La mensual correcta es
+            (1,30)¹⁄¹² − 1 = <strong>2,2104 %</strong>.
           </p>
         </Callout>
+      </Section>
+
+      <Section n="9.15" title="Ejercicios">
+        <Exercise n={1} tipo="Conceptual" pregunta="¿Por qué la efectiva supera a la nominal cuando m > 1?">
+          <p>Porque los intereses intermedios se reinvierten. La nominal suma; la efectiva multiplica.</p>
+        </Exercise>
+        <Exercise n={2} tipo="Nominal a efectiva" pregunta="Halla la TEA del 26 % nominal capitalizable trimestralmente.">
+          <p>iₚ = 26 % ÷ 4 = 6,5 %; TEA = (1,065)⁴ − 1 = <strong>28,6466 %</strong>.</p>
+        </Exercise>
+        <Exercise n={3} tipo="Efectivas equivalentes" pregunta="¿Qué mensual equivale a 41,1582 % EA?">
+          <p>iₘ = (1,411582)¹⁄¹² − 1 = <strong>2,9142 % mensual</strong>.</p>
+        </Exercise>
+        <Exercise n={4} tipo="Decisión" pregunta="Para ahorrar 12 meses: 10 % convertible anualmente o 9,5 % convertible mensualmente. ¿Cuál conviene?">
+          <p>El primero produce 10 % EA; el segundo, (1 + 0,095/12)¹² − 1 = 9,9247 %. Conviene el 10 % anual.</p>
+        </Exercise>
+        <Exercise n={5} tipo="Nominal equivalente" pregunta="Convierte 24 % MV a una nominal trimestral equivalente.">
+          <p>2 % mensual → (1,02)³ − 1 = 6,1208 % trimestral → × 4 = <strong>24,4832 % TV</strong>.</p>
+        </Exercise>
       </Section>
     </>
   );
